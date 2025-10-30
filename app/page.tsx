@@ -274,7 +274,7 @@ export default function PreLaunchPage() {
                 assembles a personal interface on demand.
               </p>
               <p className="text-pretty text-lg md:text-xl leading-[1.7] text-black/65 transition-colors duration-300 group-hover:text-black/80">
-                This Investor + AI partnership can power research across a firm's entire data estate while respecting
+                This Investor + AI partnership can power research across a firm&apos;s entire data estate while respecting
                 compliance and workflow needs.
               </p>
             </div>

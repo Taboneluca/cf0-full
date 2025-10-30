@@ -1,27 +1,46 @@
-export function Marquee() {
-  const chains = [
+import type { ReactNode } from "react"
+
+type MarqueeProps = {
+  children?: ReactNode
+}
+
+export function Marquee({ children }: MarqueeProps = {}) {
+  const defaultContent = [
     "Research  •  Clarity  •  Provenance",
     "Assets  •  Wealth  •  Insight",
-    "Integrate  •  Optimize  •  Execute"
-  ]
-  
+    "Integrate  •  Optimize  •  Execute",
+  ].map((item) => (
+    <span key={item} className="whitespace-nowrap">
+      {item}
+    </span>
+  ))
+
+  const contentArray =
+    children == null
+      ? defaultContent
+      : Array.isArray(children)
+        ? children
+        : [children]
+
+  const repeated = Array.from({ length: 3 })
+    .map((_, repetition) =>
+      contentArray.map((child, index) => (
+        <span key={`${repetition}-${index}`} className="whitespace-nowrap">
+          {child}
+        </span>
+      )),
+    )
+    .flat()
+
   return (
-    <div className="w-full overflow-hidden select-none relative">
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-white via-transparent to-white z-10" />
+    <div className="relative w-full select-none overflow-hidden">
+      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-white via-transparent to-white dark:from-black dark:to-black" />
       <div className="marquee-container flex">
         <div className="marquee-row flex gap-12" aria-hidden>
-          {[...Array(3)].map((_, i) => [
-            <span key={`a-${i}`} className="whitespace-nowrap">{chains[0]}</span>,
-            <span key={`b-${i}`} className="whitespace-nowrap">{chains[1]}</span>,
-            <span key={`c-${i}`} className="whitespace-nowrap">{chains[2]}</span>
-          ]).flat()}
+          {repeated}
         </div>
         <div className="marquee-row flex gap-12" aria-hidden>
-          {[...Array(3)].map((_, i) => [
-            <span key={`d-${i}`} className="whitespace-nowrap">{chains[0]}</span>,
-            <span key={`e-${i}`} className="whitespace-nowrap">{chains[1]}</span>,
-            <span key={`f-${i}`} className="whitespace-nowrap">{chains[2]}</span>
-          ]).flat()}
+          {repeated}
         </div>
       </div>
     </div>

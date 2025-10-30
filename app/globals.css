@@ -67,6 +67,10 @@
   --shadow-spread: 0px;
   --shadow-opacity: 0.08;
   --shadow-color: #000000;
+  /* Landing specific tokens */
+  --landing-beam-z: -1;
+  --landing-card-shadow: 0 45px 120px -60px rgba(0, 0, 0, 0.55);
+  --landing-border: rgba(0, 0, 0, 0.1);
 }
 
 .dark {
@@ -108,6 +112,9 @@
   --shadow-spread: 0px;
   --shadow-opacity: 0.05;
   --shadow-color: #000000;
+  --landing-beam-z: -1;
+  --landing-card-shadow: 0 45px 120px -60px rgba(0, 0, 0, 0.65);
+  --landing-border: rgba(255, 255, 255, 0.14);
 }
 
 @theme inline {
